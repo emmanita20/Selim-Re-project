@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | E-File Management</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <div class="logo-box">
+                <img src="media/logo-bg.png" alt="Logo" class="logo">
+                <h1>E-File Management</h1>
+            </div>
+        </div>
+        <div class="right">
+            <div class="login-container">
+                <div class="heading">
+                    <h1>Welcome Back !</h1>
+                    <p>Please login to your account</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <!-- Email -->
+
+                    <div class="input-group">
+
+                        <label>User Name</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input type="text" id="username" placeholder="Enter your email address" required>
+
+                        </div>
+                    </div>
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember -->
+
+                    <div class="options">
+
+                        <label class="remember">
+
+                            <input type="checkbox" id="remember">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <a href="#" class="forgot">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <!-- Login Button -->
+
+                    <button type="submit" class="login-btn">Submit </button>
+
+                    <!-- Divider -->
+
+                    <div class="divider">
+
+                        <span>OR</span>
+
+                    </div>
+
+                    <!-- Google -->
+
+                    <button type="button" class="google-btn">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                        <span>Sign in with Google</span>
+                    </button>
+                </form>
+
+                <!-- Register -->
+
+                <p class="signup">
+                    Don't have an account?
+                    <a href="index.html">Sign Up</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+    <script src="js/login.js" > 
+   
+    </script>
+</body>
+
+</html>

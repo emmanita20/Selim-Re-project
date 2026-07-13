@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left">
+            <div class="logo">
+                <img src="media/logo-bg.png" alt="Logo">
+                <h2>E-File Management</h2>
+            </div>
+        </div>
+        <div class="right">
+            <div class="right-content">
+                <h1>Create Account</h1>
+                <p class="subtitle">
+                    Please fill in these details to register
+                </p>
+                <form id="registerForm">
+                    <div class="input-field">
+                        <label>User Name</label>
+                        <input type="text" placeholder="John" id="userName">
+                    </div>
+                    <div class="input-field">
+                        <label>Email Address</label>
+                        <input type="e.//mail" id="email" placeholder="john@gmail.com">
+                    </div>
+                    <div class="input-field">
+                        <label>Password</label>
+                        <div class="password-box">
+                            <input type="password" id="password" placeholder="Create Password">
+                            <i class="fa-regular fa-eye" onclick="togglePassword('password',this)">
+                            </i>
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label>Confirm Password</label>
+                        <div class="password-box">
+                            <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                            <i class="fa-regular fa-eye" onclick="togglePassword('confirmPassword',this)">
+                            </i>
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label>Department</label>
+                        <input type="text" placeholder="Department" id="department">
+                    </div>
+                    <button type="submit">
+                        Register
+                    </button>
+                </form>
+                <div class="login">
+                    <p> Already have an account?</p>
+                    <a href="login.html">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/register.js"> </script>
+</body>
+
+</html>
