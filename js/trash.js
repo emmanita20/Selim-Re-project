@@ -1,193 +1,80 @@
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.querySelector(".sidebar");
+document.addEventListener("DOMContentLoaded", () => {
+  EFile.initShell();
 
-menuBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    sidebar.classList.toggle("show");
-});
+  let trash = EFile.getTrash();
+  const table = document.getElementById("trashTable");
+  const search = document.getElementById("searchInput");
 
-document.addEventListener("click", (e) => {
-    if (window.innerWidth <= 991) {
-        if (!sidebar.contains(e.target) && sidebar.classList.contains("show")) {
-            sidebar.classList.remove("show");
-        }
-    }
-});
+  function updateStats() {
+    const folders = trash.filter((file) => file.category === "Folder").length;
+    document.getElementById("trashCountDisplay").textContent = trash.length;
+    document.getElementById("trashDocumentCount").textContent = trash.length - folders;
+    document.getElementById("trashFolderCount").textContent = folders;
+  }
 
-// USER 
-const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  function filteredTrash() {
+    const value = search.value.trim().toLowerCase();
+    if (!value) return trash;
+    return trash.filter((file) => `${file.name} ${file.category}`.toLowerCase().includes(value));
+  }
 
-if (currentUser && currentUser.email) {
-    document.getElementById("username").textContent =
-        currentUser.email.split("@")[0];
-}
-
-//  STORAGE 
-let trash = JSON.parse(localStorage.getItem("trash")) || [];
-let files = JSON.parse(localStorage.getItem("files")) || [];
-
-// FILE ICON
-function getFileIcon(category) {
-    switch (category) {
-        case "Folder":
-            return '<i class="fa-solid fa-folder"></i>';
-
-        case "PDF":
-            return '<i class="fa-solid fa-file-pdf"></i>';
-
-        case "Image":
-            return '<i class="fa-solid fa-file-image"></i>';
-
-        case "Video":
-            return '<i class="fa-solid fa-file-video"></i>';
-
-        case "Audio":
-            return '<i class="fa-solid fa-file-audio"></i>';
-
-        default:
-            return '<i class="fa-solid fa-file"></i>';
-    }
-
-}
-
-//  DISPLAY
-function displayTrash(data) {
-
-    const table = document.getElementById("trashTable");
-
+  function render(data = trash) {
     table.innerHTML = "";
-
     if (data.length === 0) {
-
-        table.innerHTML = `
-            <tr>
-                <td colspan="4" style="text-align:center;padding:25px;">
-                    Trash is empty.
-                </td>
-            </tr>
-        `;
-
-        document.getElementById("trashCountDisplay").textContent = 0;
-
-        return;
+      EFile.renderEmpty(table, 5, "Trash is empty.");
+      updateStats();
+      return;
     }
 
     data.forEach((file) => {
-
-        const index = trash.indexOf(file);
-
-        table.innerHTML += `
-
-            <tr>
-
-                <td>
-                    <div class="file-name-cell">
-                        ${getFileIcon(file.category)}
-                        ${file.name}
-                    </div>
-                </td>
-
-                <td>${file.category}</td>
-
-                <td>${file.size}</td>
-
-                <td>
-
-                    <div class="action-btns-container">
-
-                        <button class="restore-btn"
-                                onclick="restoreFile(${index})">
-
-                            <i class="fa-solid fa-rotate-left"></i>
-                            Restore
-
-                        </button>
-
-                        <button class="delete-btn"
-                                onclick="deleteForever(${index})">
-
-                            <i class="fa-solid fa-trash"></i>
-                            Delete
-
-                        </button>
-
-                    </div>
-
-                </td>
-
-            </tr>
-
-        `;
-
+      const index = trash.findIndex((item) => item.id === file.id);
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><div class="file-cell"><i class="${EFile.fileIcon(file.category)}"></i><span>${EFile.escapeHtml(file.name)}</span></div></td>
+        <td><span class="pill">${EFile.escapeHtml(file.category)}</span></td>
+        <td>${EFile.escapeHtml(file.size || "--")}</td>
+        <td class="muted">${file.deletedAt ? EFile.escapeHtml(new Date(file.deletedAt).toLocaleString()) : "--"}</td>
+        <td>
+          <div class="quick-actions">
+            <button class="btn secondary small" type="button" data-action="restore"><i class="fa-solid fa-rotate-left"></i>Restore</button>
+            <button class="btn danger small" type="button" data-action="delete"><i class="fa-solid fa-trash"></i>Delete</button>
+          </div>
+        </td>
+      `;
+      row.querySelector('[data-action="restore"]').addEventListener("click", () => restoreFile(index));
+      row.querySelector('[data-action="delete"]').addEventListener("click", () => deleteForever(index));
+      table.appendChild(row);
     });
 
-    document.getElementById("trashCountDisplay").textContent = trash.length;
+    updateStats();
+  }
 
-}
+  function persist(nextTrash) {
+    trash = nextTrash;
+    EFile.saveTrash(trash);
+    EFile.syncNotifications();
+    render(filteredTrash());
+  }
 
-displayTrash(trash);
-
-//  SEARCH 
-document.getElementById("searchInput").addEventListener("keyup", function () {
-
-    const value = this.value.toLowerCase();
-
-    const filtered = trash.filter(file =>
-        file.name.toLowerCase().includes(value)
-    );
-
-    displayTrash(filtered);
-
-});
-
-//  RESTORE 
-
+  function restoreFile(index) {
     const file = trash[index];
-
     if (!file) return;
+    if (EFile.restoreStoredFileFromTrash(file)) {
+      trash = EFile.getTrash();
+      render(filteredTrash());
+    }
+  }
 
-    files.push(file);
+  function deleteForever(index) {
+    const file = trash[index];
+    if (!file) return;
+    if (!confirm(`Permanently delete "${file.name}"?`)) return;
+    if (EFile.deleteStoredTrashItem(file)) {
+      trash = EFile.getTrash();
+      render(filteredTrash());
+    }
+  }
 
-    trash.splice(index, 1);
-
-    localStorage.setItem("files", JSON.stringify(files));
-    localStorage.setItem("trash", JSON.stringify(trash));
-
-    displayTrash(trash);
-
-    alert("File restored successfully.");
-
-//  DELETE FOREVER
-function deleteForever(index) {
-
-    if (!confirm("Delete this file permanently?")) return;
-
-    trash.splice(index, 1);
-
-    localStorage.setItem("trash", JSON.stringify(trash));
-
-    displayTrash(trash);
-
-}
-
-// VIEW ALL 
-document.getElementById("viewAllBtn").addEventListener("click", function () {
-
-    displayTrash(trash);
-
-});
-
-const userProfile = document.getElementById("userProfile");
-
-userProfile.addEventListener("click", () => {
-    window.location.href = "profile.html";
-});
-
-// ====================== LOGOUT ======================
-document.getElementById("logoutBtn").addEventListener("click", () => {
-
-    localStorage.removeItem("currentUser");
-
-    window.location.href = "login.html";
-
+  search.addEventListener("input", () => render(filteredTrash()));
+  render();
 });

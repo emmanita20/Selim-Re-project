@@ -1,136 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trash | E-File Management</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/trash.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trash | E-File Management</title>
+  <link rel="stylesheet" href="all.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-    <div class="container">
-       <aside class="sidebar">
-            <div class="logo">
-                <img src="media/logo (1).png" alt="Logo">
-                <h2>E-File Management</h2>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="media/logo (1).png" alt="E-File logo">
+        <h2>E-File Management</h2>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+        <a href="files.html"><i class="fa-solid fa-folder-open"></i>Files</a>
+        <a href="share.html"><i class="fa-solid fa-users"></i>Shared</a>
+        <a class="active" href="trash.html"><i class="fa-solid fa-trash-can"></i>Trash</a>
+        <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+      </nav>
+
+      <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="Open navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Trash</h1>
+            <p>Restore archived items or remove them permanently.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+          </button>
+          <button class="user-chip" id="userProfile" type="button">
+            <img class="avatar" data-user-avatar src="me.png" alt="">
+            <span>
+              <strong data-user-name>John</strong>
+              <span data-user-department>Department</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon red"><i class="fa-solid fa-trash-can"></i></span>
+            <div>
+              <h3>Trash items</h3>
+              <strong id="trashCountDisplay">0</strong>
             </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-file-lines"></i></span>
+            <div>
+              <h3>Documents</h3>
+              <strong id="trashDocumentCount">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon amber"><i class="fa-solid fa-folder"></i></span>
+            <div>
+              <h3>Folders</h3>
+              <strong id="trashFolderCount">0</strong>
+            </div>
+          </article>
+        </div>
 
-            <nav>
-                <a href="dashboard.html">
-                    <img src="media/menu icon.png" alt="">
-                    Dashboard
-                </a>
-                <a href="files.html">
-                    <i class="fa-regular fa-file"></i>
-                    File & Folder
-                </a>
-                <a href="share.html">
-                    <i class="fa-solid fa-users"></i>
-                    Share
-                </a>
-                <a class="active" href="trash.html">
-                    <i class="fa-regular fa-trash-can"></i>
-                    Trash
-                </a>
-                <a href="profile.html">
-                    <i class="fa-regular fa-trash-can"></i>
-                    Profile
-                </a>
-            </nav>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Deleted Items</h2>
+            <input class="search" type="search" id="searchInput" placeholder="Search trash">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Size</th>
+                  <th>Deleted</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="trashTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
 
-            <button id="logoutBtn">Logout</button>
-        </aside>
-
-        <main class="main">
-            <header class="topbar">
-                <div class="left-top">
-                    <button id="menuBtn">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                    <div>
-                        <h1>Trash</h1>
-                        <p>Items in trash will be permanently deleted after 30 days.</p>
-                    </div>
-                </div>
-
-                <div class="right-top">
-                    <div class="bell-container">
-                        <i class="fa-regular fa-bell bell-icon"></i>
-                    </div>
-                    <div class="user"  id="userProfile">
-                        <div class="avatar">
-                            <img src="media/me.png" alt="">
-                        </div>
-                        <div class="user-info">
-                            <h3 id="username">John</h3>
-                            <span>Head Of Department</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
-                    </div>
-                </div>
-            </header>
-
-            <section class="stats">
-                <div class="card">
-                    <div class="card-icon red-theme">
-                        <i class="fa-regular fa-trash-can"></i>
-                    </div>
-                    <div class="card-info">
-                        <h3>Trash Files Count</h3>
-                        <h1 id="trashCountDisplay">0</h1>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon link-theme">
-                        <i class="fa-solid fa-link"></i>
-                    </div>
-                    <div class="card-info">
-                        <h3>People</h3>
-                        <h1>1,284</h1>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon history-theme">
-                        <i class="fa-solid fa-rotate-left"></i>
-                    </div>
-                    <div class="card-info">
-                        <h3>Check History</h3>
-                        <h1>1,284</h1>
-                    </div>
-                </div>
-            </section>
-
-            <section class="recent-files">
-                <div class="table-header">
-                    <h2>Deleted Items Log</h2>
-                    <div class="search-container">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="searchInput" placeholder="Search trash...">
-                    </div>
-                </div>
-
-                <div class="table-responsive-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th style="width: 45%;">Name</th>
-                                <th style="width: 20%;">Category</th>
-                                <th style="width: 15%;">Size</th>
-                                <th style="width: 20%; text-align: center;">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="trashTable"></tbody>
-                    </table>
-                </div>
-                
-                <div class="view-all-footer">
-                    <a href="files.html" id="viewAllBtn">view all files &rarr;</a>
-                </div>
-            </section>
-        </main>
-    </div>
-    <script src="js/trash.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/trash.js"></script>
 </body>
 </html>

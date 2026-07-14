@@ -1,162 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <link rel="stylesheet" href="css/files.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Files | E-File Management</title>
+  <link rel="stylesheet" href="all.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <div class="logo">
-                <img src="media/logo (1).png" alt="Logo">
-                <h2>E-File Management</h2>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="media/logo (1).png" alt="E-File logo">
+        <h2>E-File Management</h2>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+        <a class="active" href="files.html"><i class="fa-solid fa-folder-open"></i>Files</a>
+        <a href="share.html"><i class="fa-solid fa-users"></i>Shared</a>
+        <a href="trash.html"><i class="fa-solid fa-trash-can"></i>Trash</a>
+        <a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a>
+      </nav>
+
+      <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="Open navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Files</h1>
+            <p>Upload, organize, share, and archive local documents.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+          </button>
+          <button class="user-chip" id="userProfile" type="button">
+            <img class="avatar" data-user-avatar src="me.png" alt="">
+            <span>
+              <strong data-user-name>John</strong>
+              <span data-user-department>Department</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <h2>My Workspace</h2>
+            <p>Keep folders and files in one scannable list.</p>
+          </div>
+          <div class="dropdown" data-menu-root>
+            <button class="btn" id="newBtn" type="button">
+              <i class="fa-solid fa-plus"></i>New<i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-menu" id="newMenu">
+              <button id="folderBtn" type="button"><i class="fa-solid fa-folder"></i>New folder</button>
+              <button id="uploadBtn" type="button"><i class="fa-solid fa-file"></i>Upload files</button>
+              <button id="imageBtn" type="button"><i class="fa-solid fa-image"></i>Upload image</button>
+              <button id="videoBtn" type="button"><i class="fa-solid fa-video"></i>Upload video</button>
             </div>
-            <nav>
-                <a href="dashboard.html">
-                    <img src="media/menu icon.png" alt="">
-                    Dashboard
-                </a>
-                <a  class="active" href="files.html">
-                    <i class="fa-regular fa-file"></i>
-                    File & Folder
-                </a>
-                <a href="share.html">
-                    <i class="fa-solid fa-users"></i>
-                    Share
-                </a>
-                <a href="trash.html">
-                    <i class="fa-regular fa-trash-can"></i>
-                    Trash
-                </a>
-                <a href="profile.html">
-                    <i class="fa-regular fa-user"></i>
-                    Profile
-                </a>
-            </nav>
+          </div>
+        </div>
 
-            <button id="logoutBtn">Logout</button>
-        </aside>
-        <main class="main">
-            <header class="topbar">
-                <div class="left-top">
-                    <button id="menuBtn">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                    <div>
-                        <h1>Folder & files</h1>
-                        <p>Manage and organize your file efficently.</p>
-                    </div>
-                </div>
-                <div class="user"  id="userProfile">
-                    <i class="fa-regular fa-bell" style="font-size: 20px; color: #555; margin-right: 15px; cursor: pointer;"></i>
-                    <div class="avatar">
-                        <img src="" id="navProfileImage" alt="Profile">
-                    </div>
-                    <div>
-                        <h3 id="username">John</h3>
-                        <span>Head Of Department</span>
-                    </div>
-                </div>
-            </header>
-            <section class="page-header">
-                <div>
-                    <h2>My File</h2>
-                    <p>Manage and organize your file efficently.</p>
-                </div>
-                <div class="new-dropdown">
-
-                <button class="new-btn" id="newBtn">
-                    <i class="fa-solid fa-plus"></i>
-                    New
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
-
-                <div class="dropdown-menu" id="dropdownMenu">
-
-                    <button id="folderBtn">
-                        <i class="fa-regular fa-folder"></i>
-                        New Folder
-                    </button>
-
-                    <button id="uploadBtn">
-                        <i class="fa-regular fa-file"></i>
-                        Upload File
-                    </button>
-
-                    <button id="imageBtn">
-                        <i class="fa-regular fa-image"></i>
-                        Upload Image
-                    </button>
-
-                    <button id="videoBtn">
-                        <i class="fa-solid fa-video"></i>
-                        Upload Video
-                    </button>
-
-                </div>
-
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-file-lines"></i></span>
+            <div>
+              <h3>Documents</h3>
+              <strong id="totalDocument">0</strong>
             </div>
-            </section>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green"><i class="fa-solid fa-folder"></i></span>
+            <div>
+              <h3>Folders</h3>
+              <strong id="totalFolder">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon amber"><i class="fa-solid fa-layer-group"></i></span>
+            <div>
+              <h3>Total items</h3>
+              <strong id="totalFiles">0</strong>
+            </div>
+          </article>
+        </div>
 
-           <section class="stats">
-                <div class="card">
-                    <div class="icon-box">
-                        <i class="fa-regular fa-file"></i>
-                    </div>
-                    <div class="card-details">
-                        <h3>Total Document</h3>
-                        <h1 id="totalDocument">0</h1>
-                    </div>
-                </div>
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="folderTitle">All Files</h2>
+              <div class="breadcrumb" id="folderBreadcrumb"></div>
+            </div>
+            <input class="search" type="search" id="search" placeholder="Search name or category">
+          </div>
+          <div class="upload-status" id="uploadStatus" hidden></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Size</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="fileTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
 
-                <div class="card">
-                    <div class="icon-box">
-                        <i class="fa-regular fa-folder"></i>
-                    </div>
-                    <div class="card-details">
-                        <h3>Total No Folders</h3>
-                        <h1 id="totalFolder">0</h1>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="icon-box">
-                        <i class="fa-regular fa-file"></i>
-                    </div>
-                    <div class="card-details">
-                        <h3>Total No File</h3>
-                        <h1 id="totalFiles">0</h1>
-                    </div>
-                </div>
-            </section>
-
-            <section class="recent-files">
-                <div class="table-header">
-                    <h2>Recent Files</h2>
-                    <input type="text" id="search" placeholder="Search files">
-                </div>
-
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Category</th>
-                                <th>Size</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="fileTable"></tbody>
-                    </table>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <input type="file" id="fileInput" hidden>
+  <input type="file" id="fileInput" hidden multiple>
+  <script src="js/app.js"></script>
   <script src="js/files.js"></script>
 </body>
 </html>

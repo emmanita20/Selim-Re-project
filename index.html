@@ -1,69 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
-    <link rel="stylesheet" href="css/register.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | E-File Management</title>
+  <link rel="stylesheet" href="all.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
-
 <body>
-    <div class="container">
-        <div class="left">
-            <div class="logo">
-                <img src="media/logo-bg.png" alt="Logo">
-                <h2>E-File Management</h2>
-            </div>
-        </div>
-        <div class="right">
-            <div class="right-content">
-                <h1>Create Account</h1>
-                <p class="subtitle">
-                    Please fill in these details to register
-                </p>
-                <form id="registerForm">
-                    <div class="input-field">
-                        <label>User Name</label>
-                        <input type="text" placeholder="John" id="userName">
-                    </div>
-                    <div class="input-field">
-                        <label>Email Address</label>
-                        <input type="e.//mail" id="email" placeholder="john@gmail.com">
-                    </div>
-                    <div class="input-field">
-                        <label>Password</label>
-                        <div class="password-box">
-                            <input type="password" id="password" placeholder="Create Password">
-                            <i class="fa-regular fa-eye" onclick="togglePassword('password',this)">
-                            </i>
-                        </div>
-                    </div>
-                    <div class="input-field">
-                        <label>Confirm Password</label>
-                        <div class="password-box">
-                            <input type="password" id="confirmPassword" placeholder="Confirm Password">
-                            <i class="fa-regular fa-eye" onclick="togglePassword('confirmPassword',this)">
-                            </i>
-                        </div>
-                    </div>
-                    <div class="input-field">
-                        <label>Department</label>
-                        <input type="text" placeholder="Department" id="department">
-                    </div>
-                    <button type="submit">
-                        Register
-                    </button>
-                </form>
-                <div class="login">
-                    <p> Already have an account?</p>
-                    <a href="login.html">Sign In</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="js/register.js"> </script>
-</body>
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-lockup">
+        <img src="media/logo-bg.png" alt="E-File logo">
+        <h1>E-File Management</h1>
+        <p>Create a workspace account, then upload files, share items, and recover archived documents locally.</p>
+      </div>
+    </section>
 
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="heading">
+          <h1>Create account</h1>
+          <p>Use a valid email and a password of at least six characters.</p>
+        </div>
+
+        <form id="registerForm">
+          <div class="form-message" id="formMessage" role="status"></div>
+
+          <div class="input-field">
+            <label for="userName">Full name</label>
+            <input type="text" id="userName" placeholder="John Doe" required autocomplete="name">
+          </div>
+
+          <div class="input-field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="john@example.com" required autocomplete="email">
+          </div>
+
+          <div class="input-field">
+            <label for="department">Department</label>
+            <input type="text" id="department" placeholder="Records" autocomplete="organization-title">
+          </div>
+
+          <div class="input-field">
+            <label for="password">Password</label>
+            <div class="password-box">
+              <input type="password" id="password" placeholder="Create password" required autocomplete="new-password">
+              <button type="button" data-toggle-password="password" aria-label="Show password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="password-box">
+              <input type="password" id="confirmPassword" placeholder="Confirm password" required autocomplete="new-password">
+              <button type="button" data-toggle-password="confirmPassword" aria-label="Show password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Create account</button>
+        </form>
+
+        <p class="auth-switch">
+          <span>Already have an account?</span>
+          <a href="login.html">Sign in</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/register.js"></script>
+</body>
 </html>

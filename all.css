@@ -4615,3 +4615,31 @@ readers do not read off random characters that represent icons */
 .fas {
   font-family: 'Font Awesome 5 Free';
   font-weight: 900; }
+
+/* Compatibility aliases for Font Awesome 6 class names used by the app. */
+.fa-solid,
+.fa-regular {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1; }
+
+.fa-solid {
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900; }
+
+.fa-regular {
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900; }
+
+.fa-file-lines:before { content: "\f15c"; }
+.fa-share-nodes:before { content: "\f1e0"; }
+.fa-clock-rotate-left:before { content: "\f1da"; }
+.fa-trash-can:before { content: "\f2ed"; }
+.fa-ellipsis-vertical:before { content: "\f142"; }
+.fa-xmark:before { content: "\f00d"; }
+.fa-rotate-left:before { content: "\f2ea"; }
+.fa-floppy-disk:before { content: "\f0c7"; }

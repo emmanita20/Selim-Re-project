@@ -1,141 +1,76 @@
- 
-
-/* ELEMENTS */
-
 const loginForm = document.getElementById("loginForm");
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
 const rememberCheck = document.getElementById("remember");
 const togglePassword = document.getElementById("togglePassword");
-const googleBtn = document.querySelector(".google-btn");
+const formMessage = document.getElementById("formMessage");
 
-/* SHOW / HIDE PASSWORD*/
+function showMessage(message, type = "error") {
+  formMessage.textContent = message;
+  formMessage.className = `form-message ${type}`;
+}
 
 togglePassword.addEventListener("click", () => {
-
-    const icon = togglePassword.querySelector("i");
-
-    if (passwordInput.type === "password") {
-
-        passwordInput.type = "text";
-
-        icon.classList.remove("fa-eye");
-        icon.classList.add("fa-eye-slash");
-
-    } else {
-
-        passwordInput.type = "password";
-
-        icon.classList.remove("fa-eye-slash");
-        icon.classList.add("fa-eye");
-
-    }
-
+  const icon = togglePassword.querySelector("i");
+  const isHidden = passwordInput.type === "password";
+  passwordInput.type = isHidden ? "text" : "password";
+  togglePassword.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+  icon.classList.toggle("fa-eye", !isHidden);
+  icon.classList.toggle("fa-eye-slash", isHidden);
 });
-
-/* LOAD REMEMBERED USERNAME*/
 
 window.addEventListener("load", () => {
-
-    const rememberedUsername = localStorage.getItem("rememberUsername");
-
-    if (rememberedUsername) {
-
-        usernameInput.value = rememberedUsername;
-        rememberCheck.checked = true;
-
-    }
-
+  const rememberedUsername = localStorage.getItem("rememberUsername");
+  if (rememberedUsername) {
+    usernameInput.value = rememberedUsername;
+    rememberCheck.checked = true;
+  }
 });
 
-/* LOGIN */
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-loginForm.addEventListener("submit", function (e) {
+  const loginValue = usernameInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
+  const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    e.preventDefault();
+  if (!loginValue || !password) {
+    showMessage("Please fill in all fields.");
+    return;
+  }
 
-    const username = usernameInput.value.trim().toLowerCase();
-    const password = passwordInput.value.trim();
+  const user = users.find((savedUser) => {
+    const email = (savedUser.email || "").toLowerCase();
+    const username = (savedUser.username || savedUser.fullName || "").toLowerCase();
+    return (email === loginValue || username === loginValue) && savedUser.password === password;
+  });
 
-    if (username === "" || password === "") {
+  if (!user) {
+    showMessage("Invalid email, username, or password.");
+    return;
+  }
 
-        alert("Please fill in all fields.");
-        return;
+  const normalizedUser = {
+    ...user,
+    fullName: user.fullName || user.username || user.name || "",
+    profileImage: user.profileImage || user.image || "",
+  };
 
-    }
+  localStorage.setItem("currentUser", JSON.stringify(normalizedUser));
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+  if (rememberCheck.checked) {
+    localStorage.setItem("rememberUsername", loginValue);
+  } else {
+    localStorage.removeItem("rememberUsername");
+  }
 
-    if (users.length === 0) {
-
-        alert("No registered users found. Please register first.");
-        return;
-
-    }
-
-    const user = users.find(u => {
-
-        const savedUsername = (u.username || "").toLowerCase();
-        const savedEmail = (u.email || "").toLowerCase();
-
-        return (
-            (savedUsername === username || savedEmail === username) &&
-            u.password === password
-        );
-
-    });
-
-    if (!user) {
-
-        alert("Invalid username/email or password.");
-        return;
-
-    }
-
-    /* Save logged in user */
-
-    localStorage.setItem("currentUser", JSON.stringify(user));
-
-    /* Remember username */
-
-    if (rememberCheck.checked) {
-
-        localStorage.setItem("rememberUsername", username);
-
-    } else {
-
-        localStorage.removeItem("rememberUsername");
-
-    }
-
-    alert("Login Successful!");
-
+  showMessage("Login successful. Redirecting...", "success");
+  setTimeout(() => {
     window.location.href = "dashboard.html";
-
+  }, 500);
 });
 
-/* GOOGLE BUTTON*/
-
-googleBtn.addEventListener("click", () => {
-
-    alert("Google Sign-In has not been implemented yet.");
-
+document.getElementById("forgotPassword").addEventListener("click", (event) => {
+  event.preventDefault();
+  showMessage("Password reset is not available in this local-only prototype.");
 });
-
-/* CHECK LOGIN STATUS*/
-
-function isLoggedIn() {
-
-    return localStorage.getItem("currentUser") !== null;
-
-}
-
-/*LOGOUT */
-
-function logout() {
-
-    localStorage.removeItem("currentUser");
-
-    window.location.href = "login.html";
-
-}
